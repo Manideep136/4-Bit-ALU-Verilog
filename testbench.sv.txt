@@ -1,0 +1,31 @@
+// Testbench for the 4-Bit ALU
+module tb_alu;
+
+    reg [3:0] A;
+    reg [3:0] B;
+    reg [1:0] Opcode;
+
+    wire [3:0] Result;
+    wire CarryOut;
+
+    // Connect testbench to your ALU
+    alu_4bit uut (
+        .A(A), .B(B), .Opcode(Opcode), .Result(Result), .CarryOut(CarryOut)
+    );
+
+    initial begin
+        // Required to see the waveforms
+        $dumpfile("dump.vcd");
+        $dumpvars(1, tb_alu);
+
+        A = 4'b0101; // Decimal 5
+        B = 4'b0011; // Decimal 3
+
+        Opcode = 2'b00; #10; // Test Addition (5+3=8)
+        Opcode = 2'b01; #10; // Test Subtraction (5-3=2)
+        Opcode = 2'b10; #10; // Test AND
+        Opcode = 2'b11; #10; // Test OR
+
+        $finish;
+    end
+endmodule
